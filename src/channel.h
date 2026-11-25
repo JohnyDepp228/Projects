@@ -16,11 +16,15 @@ public:
 
     std::vector<Maps> Forward(const std::vector<Maps> &);
 
+    std::vector<Maps> Backpropagetion(const std::vector<Maps>&errorMaps);
+
     void SetSize(int size);
+
 private:
     std::vector<ChannelMap> channelMaps;
     std::vector<double> imgMatrix; 
     int size = 1;
 };
 
+std::vector<double> operator+ (const std::vector<double> &vec1,const std::vector<double> &vec2);
 #endif

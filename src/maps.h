@@ -43,6 +43,8 @@ public:
 
     void SetMapBeforeActivate(const std::vector<double> &map);
 
+    void SetErrorMap(const std::vector<double>&);
+
     
     //Getters
 
@@ -50,11 +52,15 @@ public:
 
     unsigned int GetWidth() const;
 
+    unsigned int GetErrorHeight() const;
+
+    unsigned int GetErrorWidth() const;
+
     std::vector<double> GetMapOfSigns() const;
 
     std::vector<double> GetMapOfSignsBeforeActivate() const;
 
-    std::vector<double> GetMapOfErros() const;
+    std::vector<double> GetMapOfErrors() const;
 
     int GetStride() const;
 
@@ -75,6 +81,8 @@ private:
     int GMPIdx = 0;
     unsigned int mapWidth = 0;
     unsigned int mapHeight = 0;
+    unsigned int mapErrorWidth = 0;
+    unsigned int mapErrorHeight = 0;
    
 };
 

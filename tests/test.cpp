@@ -329,3 +329,67 @@ TEST(FiltersTest, Padding) {
 }
 
 
+TEST(Backpropagetion,ChannelBackpropTest){
+    try{
+         std::vector<Channel> channel;
+    channel.resize(2);
+    std::vector<Maps> map(2);
+    std::vector<Maps> mapRes;
+    std::vector<double> mat(64,1.0);
+    std::vector<double> mat2(64,2.0);
+
+    map[0].SetMap(mat);
+    map[0].SetHeight(8);
+    map[0].SetWidth(8);
+    map[1].SetMap(mat2);
+    map[1].SetHeight(8);
+    map[1].SetWidth(8);
+
+
+    channel[0].SetSize(2);
+    mapRes = channel[0].Forward(map);
+    for (int i = 0; i < mapRes.size(); i++) {
+        EXPECT_EQ(mapRes[i].GetMapOfSigns().size(), 9) << "Mismatch at index " << i;
+    }
+    ASSERT_EQ(mapRes.size(), 2);
+    channel[1].SetSize(3);
+    mapRes = channel[1].Forward(mapRes);
+    for (int i = 0; i < mapRes.size(); i++) {
+        EXPECT_EQ(mapRes[i].GetMapOfSigns().size(), 1) << "Mismatch at index " << i;
+    }
+
+    std::vector<Maps> erroMapFromMap2(3);
+
+    for(auto &map: erroMapFromMap2){
+        map.SetErrorMap({3.0});
+    }
+
+    std::vector<Maps>  backRes2 = channel[1].Backpropagetion(erroMapFromMap2);
+    ASSERT_EQ(backRes2.size(), 2);
+
+    for (int i = 0; i < backRes2.size(); i++) {
+        EXPECT_EQ(backRes2[i].GetMapOfErrors().size(), 9) << "Mismatch at index " << i;
+    }
+
+
+    std::vector<Maps>  backRes1 = channel[0].Backpropagetion(backRes2);
+
+    ASSERT_EQ(backRes1.size(), 2);
+
+    for (int i = 0; i < backRes1.size(); i++) {
+        EXPECT_EQ(backRes1[i].GetMapOfErrors().size(), 64) << "Mismatch at index " << i;
+    }
+    }
+    catch(std::string &msg){
+        FAIL() << msg;
+    }
+    catch(std::exception& e){
+    FAIL() << e.what();
+    }
+    catch(...){
+        FAIL() << "nn";
+    }
+   
+}
+
+

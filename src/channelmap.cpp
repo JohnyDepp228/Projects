@@ -42,6 +42,12 @@ std::vector<double> ChannelMap::Forward(const std::vector<Maps> &images) {
     if(filters.size() != images.size()){
         throw std::string("Filters size didn't match with maps count");
     }
+    this->imagesInputBeforeActivateFunction.resize(filters.size());
+    for(int i =0;i < filters.size();i++){
+         this->imagesInputBeforeActivateFunction[i].SetMapBeforeActivate(images[i].GetMapOfSigns());
+         this->imagesInputBeforeActivateFunction[i].SetHeight(std::sqrt(images[i].GetMapOfSigns().size()));
+         this->imagesInputBeforeActivateFunction[i].SetWidth(std::sqrt(images[i].GetMapOfSigns().size()));
+    }
     std::vector<double> sum;
         for(int i = 0;i < images.size();i++){
             if(images[i].GetMapOfSigns().size() < filters[i].GetFilter().size()){
@@ -63,26 +69,26 @@ std::vector<double> ChannelMap::Forward(const std::vector<Maps> &images) {
     return this->map.GetMapOfSigns();
 }
 
-std::vector<double> ChannelMap::Baskpropagetion(const std::vector<Maps> &imagesInput,const std::vector<double>&errorMaps) {
+std::vector<Maps> ChannelMap::Baсkpropagetion(const std::vector<double>&errorMaps) {
     if(map.GetMapOfSigns().size() != errorMaps.size()){
-        throw std::string("Error map size didn't match with maps size");
+        throw std::string("Error map size didn't match with maps size. Where mapOfSignsSize:\t" + std::to_string(map.GetMapOfSigns().size())
+        + "\tand errorMaps size is:\t" + std::to_string(errorMaps.size()));
     }
-    std::vector<double> sum;
-        for(int i = 0;i < errorMaps.size();i++){
-            if(imagesInput[i].GetHeight() < filters[i].GetHeight() ||
-               imagesInput[i].GetWidth() < filters[i].GetWidth() ){
+    map.FindMapForLearning(errorMaps);
+    std::vector<Maps> errorOfMap(filters.size());
+        for(int i = 0;i < filters.size();i++){
+            if(this->imagesInputBeforeActivateFunction[i].GetHeight() < filters[i].GetHeight() ||
+               this->imagesInputBeforeActivateFunction[i].GetHeight() < filters[i].GetWidth() ){
                 throw std::string("Image matrix size is too small:\t" + std::to_string(errorMaps.size()) + 
                 "\nWhen filter size is:\t" + std::to_string( filters[i].GetFilter().size()));
             }
-            map.FindMapForLearning(errorMaps);
-            std::vector<double> temp = filters[i].FindMapForPrevLayer(map.GetMapOfErros());
-            filters[i].LearnFilters(imagesInput[i].GetMapOfSigns(),map.GetMapOfErros());
-            if(i == 0){
-                sum = temp;
-            }
-            else{
-                sum = sum + temp;
-            }
+            std::vector<double> temp = filters[i].FindMapForPrevLayer(map.GetMapOfErrors());
+            filters[i].LearnFilters(this->imagesInputBeforeActivateFunction[i].GetMapOfSignsBeforeActivate(),map.GetMapOfErrors());
+            errorOfMap[i].SetErrorMap(temp);
         }
-    return sum;
+    return errorOfMap;
+}
+
+int ChannelMap::GetFiltersNum() const {
+    return this->filters.size();
 }

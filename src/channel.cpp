@@ -34,6 +34,36 @@ std::vector<Maps> Channel::Forward(const std::vector<Maps> &images) {
     return res;
 }
 
+std::vector<Maps> Channel::Backpropagetion(const std::vector<Maps>&errorMaps) {
+    std::vector<std::vector<Maps>> temp(size);
+    Maps resMap;
+    for(int i = 0; i < size;i ++){
+        temp[i] = channelMaps[i].Baсkpropagetion(errorMaps[i].GetMapOfErrors());
+    }
+    std::vector<double> res;
+    std::vector<Maps> errorsForPrevLayer = temp[0];
+    for(int j = 0; j < errorsForPrevLayer.size();j ++ ){
+        for(int i = 1;i < size;i ++){
+            errorsForPrevLayer[j].SetErrorMap(errorsForPrevLayer[j].GetMapOfErrors() + temp[i][j].GetMapOfErrors());
+        }
+    }
+    
+    return errorsForPrevLayer;
+}
+
+std::vector<double> operator+ (const std::vector<double> &vec1,const std::vector<double> &vec2) {
+    if(vec1.size() != vec2.size()){
+        throw std::string("Can't multi vectors with different size");
+    }
+    else{
+        std::vector<double> res(vec1.size());
+        for(int i = 0;i < vec1.size();i++){
+            res[i] = vec1[i] + vec2[i];
+        }
+        return res;
+    }
+}
+
 void Channel::SetSize(int size) {
     this->size = size;
     channelMaps.resize(size);

@@ -134,6 +134,7 @@ void Maps::FindMapForLearning(const std::vector<double> &mapOfErrors) {
     std::vector<double> reversedPoolingMap = ReversePooling(mapOfErrors);
     ApplyDiractivateFunction();
     this->mapOfErrors = (*this) * reversedPoolingMap;
+    this->mapErrorHeight = this->mapErrorWidth = std::sqrt(mapOfErrors.size());
 }
 
 void Maps::SetHeight(unsigned int height) { this->mapHeight = height; }
@@ -148,9 +149,21 @@ void Maps::SetMapBeforeActivate(const std::vector<double> &map) {
     this->mapBeforeActivateFunction = map;
 }
 
+void Maps::SetErrorMap(const std::vector<double>&mapOfErrors) {
+    this->mapOfErrors = mapOfErrors;
+}
+
 unsigned int Maps::GetHeight() const { return this->mapHeight; }
 
 unsigned int Maps::GetWidth() const { return this->mapWidth; }
+
+unsigned int Maps::GetErrorHeight() const {
+    return this->mapErrorHeight;
+}
+
+unsigned int Maps::GetErrorWidth() const {
+    return this->mapErrorWidth;
+}
 
 std::vector<double> Maps::GetMapOfSigns() const { return this->mapOfsigns; }
 
@@ -158,7 +171,7 @@ std::vector<double> Maps::GetMapOfSignsBeforeActivate() const {
     return this->mapBeforeActivateFunction;
 }
 
-std::vector<double> Maps::GetMapOfErros() const {
+std::vector<double> Maps::GetMapOfErrors() const {
     return this->mapOfErrors;
 }
 

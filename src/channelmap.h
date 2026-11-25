@@ -4,6 +4,7 @@
 #pragma once
 #include "filters.h"
 #include "maps.h"
+#include <cmath>
 
 class ChannelMap
 {
@@ -12,12 +13,17 @@ public:
     ~ChannelMap();
     void InitializeChannelParametrs(unsigned int);
     std::vector<double> Forward(const std::vector<Maps>&);
-    std::vector<double> Baskpropagetion(const std::vector<Maps> &,const std::vector<double>&);
+    std::vector<Maps> Baсkpropagetion(const std::vector<double>&);
     
+
+    //Getters
+
+    int GetFiltersNum() const ;
 
 private:
     std::vector<Filters> filters;
     Maps map;
+    std::vector<Maps> imagesInputBeforeActivateFunction;
 };
 
 #endif

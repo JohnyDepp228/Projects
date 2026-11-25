@@ -88,4 +88,4 @@
 
 - [ ] Conv Backward (Расчет градиентов фильтров dW и сдвигов db)
 
-- [ ] Input error pass to convolution layer (dx для предыдущего слоя)
+- [x] Input error pass to convolution layer (dx для предыдущего слоя)
