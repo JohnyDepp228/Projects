@@ -93,3 +93,16 @@
 - [x] Input error pass to convolution layer (dx для предыдущего слоя)
 
 - [x] Backpropagation (FC layer gradients)
+
+
+
+
+## Classifier struct 
+
+
+Layer -> std::vector<double> layer
+
+layerWeights -> std::vector<ClassifierWeights> weights(nextLayer.size());
+
+weights.SetNeuronWeightsNumber(currentLayer.size());
+
