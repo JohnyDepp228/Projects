@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(CNN_tests CXX)
+project(Classifier_tests CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -30,19 +30,17 @@ FetchContent_MakeAvailable(googletest)
 
 enable_testing()
 
-add_executable(CNN_tests ./test.cpp      
+add_executable(Classifier_tests ./test.cpp      
 )
 
 
-target_sources(CNN_tests PRIVATE 
-    ../src/filters.cpp
-    ../src/maps.cpp
-    ../src/channel.cpp
-    ../src/channelmap.cpp
+target_sources(Classifier_tests PRIVATE 
+    "${CMAKE_SOURCE_DIR}/../../src/classifierweight.cpp"
+   
 )
 
-target_link_libraries(CNN_tests PRIVATE GTest::gtest GTest::gtest_main)
+target_link_libraries(Classifier_tests PRIVATE GTest::gtest GTest::gtest_main)
 
-add_test(NAME MyGTests COMMAND CNN_tests)
+add_test(NAME MyGTests COMMAND Classifier_tests)
 
-target_include_directories(CNN_tests PRIVATE ../src .)
+target_include_directories(Classifier_tests PRIVATE  "${CMAKE_SOURCE_DIR}/../../src" .)

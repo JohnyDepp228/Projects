@@ -1,6 +1,6 @@
-#include "../src/filters.h"
-#include "../src/maps.h"
-#include "../src/channel.h"
+#include "../../src/filters.h"
+#include "../../src/maps.h"
+#include "../../src/channel.h"
 #include <gtest/gtest.h>
 #include <cmath>
 #include <iostream>

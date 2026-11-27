@@ -33,13 +33,15 @@
 
 - [ ] Flatten layer (Maps to 1D Vector)
 
-- [ ] FC Weights & Biases Init
+- [x] FC Weights & Biases Init
 
 - [ ] Forward
 
 - [ ] Softmax / Sigmoid activation (Выходной слой)
 
-- [ ] Backpropagation (FC layer gradients)
+- [x] Backpropagation (FC layer gradients)
+
+- [ ] Bias Update
 
 ## Loss & Training
 
@@ -86,6 +88,8 @@
 
 - [x] Channel forward 
 
-- [ ] Conv Backward (Расчет градиентов фильтров dW и сдвигов db)
+- [x] Conv Backward (Расчет градиентов фильтров dW и сдвигов db)
 
 - [x] Input error pass to convolution layer (dx для предыдущего слоя)
+
+- [x] Backpropagation (FC layer gradients)
