@@ -33,7 +33,7 @@ std::vector<double> ClassifierLayer::Forward(const std::vector<double> inputs) {
     
     for(int i = 0; i < this->currentLayerSize; i ++){
         for(int j = 0; j < this->nextLayerSize; j ++ ){
-            output[j] += inputs[i] * weights.GetWeight(Idx(i,j));
+            output[j] += inputs[i] * weights.GetWeight(Idx(i,j)) + weights.GetBias(Idx(i,j));
         }
     }
 

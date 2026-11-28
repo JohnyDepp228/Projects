@@ -31,7 +31,7 @@ TEST(ClassifierLayer, OutputSizeForward) {
     layer.SetWeightsSize(currentLayer,nextLayer);
     try{
         std::vector<double> res = layer.Forward(input);
-        std::vector<double> target(nextLayer,0.3);
+        std::vector<double> target(nextLayer,0.9);
         ASSERT_EQ(res.size(), nextLayer);
         for (size_t i = 0; i < nextLayer; ++i) {
             EXPECT_DOUBLE_EQ(res[i] ,target[i]) << "Mismatch at index " << i;
