@@ -36,9 +36,10 @@ std::vector<double> ClassifierLayer::Forward(const std::vector<double> inputs) {
             output[j] += inputs[i] * weights.GetWeight(Idx(i,j)) + weights.GetBias(Idx(i,j));
         }
     }
-
+    this->beforeReLu = output;
     return output;
 }
+
 
 double ClassifierLayer::ReLu(double data) {
     return (data > 0.0) ? data : 0.0;
@@ -58,5 +59,18 @@ void ClassifierLayer::ApplySoftmax(std::vector<double> &output) {
     for(int i =0;i < output.size();i ++ ){
         output[i] = std::exp(output[i]) / sum;
     }
+}
+
+std::vector<double> ClassifierLayer::CalculateOutputLayerError(int correctneuronIdx,const std::vector<double> &output) {
+
+    errors.resize(output.size());
+
+    for(int i =0;i < errors.size();i ++ ){
+        double target = (i == correctneuronIdx) ? 1.0 : 0.0;
+    
+        errors[i] = target - output[i]; 
+    }
+
+    return errors;
 }
 

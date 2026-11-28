@@ -47,7 +47,7 @@
 
 ## Loss & Training
 
-- [ ] Cross-Entropy Loss (Прямой ход и градиент)
+- [x] Cross-Entropy Loss (Прямой ход и градиент)
 
 - [ ] Optimizer (SGD / Adam)
 
@@ -126,7 +126,7 @@ weights.SetNeuronWeightsNumber(currentLayer.size());
 (1)
 
         (1)
-        
+
 (2)
 
 00,01  - Веса если хранить матрицей 

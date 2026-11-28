@@ -22,9 +22,14 @@ public:
 
     void ApplySoftmax(std::vector<double> &output);
 
+    std::vector<double> CalculateOutputLayerError(int correctneuronIdx,const std::vector<double> &output);
+
+    std::vector<double> CalculateHiddenLayerError();
+
 private:
     std::vector<double> inputs;
     std::vector<double> errors;
+    std::vector<double> beforeReLu;
     ClassifierWeight weights;
     int currentLayerSize = 1;
     int nextLayerSize = 1;
