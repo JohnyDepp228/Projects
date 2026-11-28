@@ -120,13 +120,19 @@ layerWeights -> std::vector<ClassifierWeights> weights(nextLayer.size());
 weights.SetNeuronWeightsNumber(currentLayer.size());
 
 (0)
+
         (0)
+
 (1)
+
         (1)
+        
 (2)
 
 00,01  - Веса если хранить матрицей 
+
 10,11
+
 20,21
 
 00,01,10,11,20,21 - Веса если хранить вектором 
