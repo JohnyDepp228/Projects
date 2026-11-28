@@ -18,13 +18,15 @@ public:
 
     double ReLu(double data);
 
+    double DiractiveReLu(double data);
+
     void ApplyReLu(std::vector<double> &output);
 
     void ApplySoftmax(std::vector<double> &output);
 
     std::vector<double> CalculateOutputLayerError(int correctneuronIdx,const std::vector<double> &output);
 
-    std::vector<double> CalculateHiddenLayerError();
+    std::vector<double> CalculateHiddenLayerError(const std::vector<double> &errors);
 
 private:
     std::vector<double> inputs;

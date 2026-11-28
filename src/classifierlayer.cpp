@@ -45,6 +45,10 @@ double ClassifierLayer::ReLu(double data) {
     return (data > 0.0) ? data : 0.0;
 }
 
+double ClassifierLayer::DiractiveReLu(double data) {
+    return (data > 0.0) ? 1 : 0.0;
+}
+
 void ClassifierLayer::ApplyReLu(std::vector<double> &output) {
     for(auto &n : output){
         n = ReLu(n);
@@ -72,5 +76,19 @@ std::vector<double> ClassifierLayer::CalculateOutputLayerError(int correctneuron
     }
 
     return errors;
+}
+
+std::vector<double> ClassifierLayer::CalculateHiddenLayerError(const std::vector<double> &errors) {
+    this->errors.resize(currentLayerSize);
+
+    for(int i = 0; i < currentLayerSize;   i ++){
+        double sum = 0.0;
+        for(int j = 0; j < errors.size(); j++){
+            sum += errors[j] * weights.GetWeight(Idx(i,j)); 
+        }
+        this->errors[i] = sum * DiractiveReLu(inputs[i]);
+    }
+
+    return this->errors;
 }
 
