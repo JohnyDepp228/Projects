@@ -37,7 +37,7 @@
 
 - [x] FC Weights & Biases Init
 
-- [ ] Forward
+- [x] Forward
 
 - [ ] Softmax / Sigmoid activation (Выходной слой)
 
@@ -56,6 +56,7 @@
 
 ## Tests
 
+### Convulation layers
 - [x] FilterClassTests.FilterSlideSize
 
 - [x] FilterClassTests.FilterSlideValues
@@ -97,6 +98,16 @@
 - [x] Backpropagation (FC layer gradients)
 
 
+### Classifier
+
+- [x] Classifier ReLu
+
+- [x] Classifier Softmax
+
+- [x] Classifier forward
+
+
+
 
 
 ## Classifier struct 
@@ -108,3 +119,22 @@ layerWeights -> std::vector<ClassifierWeights> weights(nextLayer.size());
 
 weights.SetNeuronWeightsNumber(currentLayer.size());
 
+(0)
+        (0)
+(1)
+        (1)
+(2)
+
+00,01  - Веса если хранить матрицей 
+10,11
+20,21
+
+00,01,10,11,20,21 - Веса если хранить вектором 
+
+Idx = currentLayerNeuronIdx * nextLayerSize + nextLayerNeuronIdx 
+
+Пример:
+
+нейрон под индексом 01(если смотреть через матрицу) и под 1(если смотреть через вектор) то 
+
+0 * 2 + 1 = 1 что эквивалентно 01

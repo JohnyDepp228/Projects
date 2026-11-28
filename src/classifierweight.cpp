@@ -18,7 +18,7 @@ void ClassifierWeight::UpdateWights(const std::vector<double> &errors,double neu
     }
 }
 void ClassifierWeight::SetNeuronWeightsNumber(int number) {
-    this->weights.resize(number,0.0);
+    this->weights.resize(number,0.1);
     this->bias.resize(number,0.2);
 }
 
@@ -32,4 +32,12 @@ std::vector<double> ClassifierWeight::GetNeuronWeights() const {
 
 std::vector<double> ClassifierWeight::GetNeuronBiases() const {
     return this->bias;
+}
+
+double ClassifierWeight::GetWeight(int idx) const {
+    return this->weights[idx];
+}
+
+double ClassifierWeight::GetBias(int idx) const {
+    return this->bias[idx];
 }

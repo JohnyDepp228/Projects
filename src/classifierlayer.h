@@ -1,0 +1,35 @@
+#ifndef CLASSIFIERLAYER_H
+#define CLASSIFIERLAYER_H
+
+#pragma once
+#include "classifierweight.h"
+
+class ClassifierLayer
+{
+public:
+    ClassifierLayer();
+    ~ClassifierLayer();
+
+    void SetWeightsSize( int currentLayerSize,int nextLayerSize);
+
+    int Idx(int currentLayerNeuronIndex,int nextLayerNeuronIndex);
+
+    std::vector<double> Forward(const std::vector<double> inputs);
+
+    double ReLu(double data);
+
+    void ApplyReLu(std::vector<double> &output);
+
+    void ApplySoftmax(std::vector<double> &output);
+
+private:
+    std::vector<double> inputs;
+    std::vector<double> errors;
+    ClassifierWeight weights;
+    int currentLayerSize = 1;
+    int nextLayerSize = 1;
+
+
+};
+
+#endif

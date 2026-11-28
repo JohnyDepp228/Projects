@@ -1,0 +1,62 @@
+#include "classifierlayer.h"
+#include <string>
+
+ClassifierLayer::ClassifierLayer()
+{
+
+}
+
+ClassifierLayer::~ClassifierLayer()
+{
+
+}
+
+void ClassifierLayer::SetWeightsSize( int currentLayerSize,int nextLayerSize) {
+    this->inputs.resize(currentLayerSize);
+    this->errors.resize(currentLayerSize);
+    this->currentLayerSize = currentLayerSize;
+    this->nextLayerSize = nextLayerSize;
+    weights.SetNeuronWeightsNumber(currentLayerSize * nextLayerSize);
+}
+
+int ClassifierLayer::Idx(int currentLayerNeuronIndex,int nextLayerNeuronIndex) {
+    return currentLayerNeuronIndex * nextLayerSize + nextLayerNeuronIndex;
+}
+
+std::vector<double> ClassifierLayer::Forward(const std::vector<double> inputs) {
+    this->inputs = inputs;
+    if(inputs.size() != this->currentLayerSize){
+        throw std::string("Input size set incorrect.Input set:\t" +std::to_string(this->inputs.size()) + "and input layer sent size is:\t" + std::to_string(inputs.size()));
+    }
+    
+    std::vector<double> output(nextLayerSize,0.0);
+    
+    for(int i = 0; i < this->currentLayerSize; i ++){
+        for(int j = 0; j < this->nextLayerSize; j ++ ){
+            output[j] += inputs[i] * weights.GetWeight(Idx(i,j));
+        }
+    }
+
+    return output;
+}
+
+double ClassifierLayer::ReLu(double data) {
+    return (data > 0.0) ? data : 0.0;
+}
+
+void ClassifierLayer::ApplyReLu(std::vector<double> &output) {
+    for(auto &n : output){
+        n = ReLu(n);
+    }
+}
+
+void ClassifierLayer::ApplySoftmax(std::vector<double> &output) {
+    double sum = 0.0;
+    for(const auto &n: output){
+        sum += std::exp(n);
+    }
+    for(int i =0;i < output.size();i ++ ){
+        output[i] = std::exp(output[i]) / sum;
+    }
+}
+

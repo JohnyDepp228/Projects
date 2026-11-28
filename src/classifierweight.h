@@ -26,6 +26,10 @@ public:
 
     std::vector<double> GetNeuronBiases() const;
 
+    double GetWeight(int idx) const;
+
+    double GetBias(int idx) const;
+
 private:
     std::vector<double> weights;
     std::vector<double> bias;
