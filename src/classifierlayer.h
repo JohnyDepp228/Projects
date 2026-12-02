@@ -28,6 +28,8 @@ public:
 
     std::vector<double> CalculateHiddenLayerError(const std::vector<double> &errors);
 
+    void Backpropagetion(const std::vector<double> &outputErrors);
+
 private:
     std::vector<double> inputs;
     std::vector<double> errors;

@@ -80,17 +80,19 @@ std::vector<double> ClassifierLayer::CalculateOutputLayerError(int correctneuron
 }
 
 std::vector<double> ClassifierLayer::CalculateHiddenLayerError(const std::vector<double> &errors) {
-    this->errors.resize(currentLayerSize);
-
     for(int i = 0; i < currentLayerSize;   i ++){
         double sum = 0.0;
         for(int j = 0; j < errors.size(); j++){
             sum += errors[j] * weights.GetWeight(Idx(i,j)); 
         }
-        this->errors[i] = sum * DiractiveReLu(inputs[i]);
+        this->errors[i] = sum * DiractiveReLu(beforeReLu[i]);
     }
 
     return this->errors;
+}
+
+void ClassifierLayer::Backpropagetion(const std::vector<double> &outputErrors) {
+    weights.UpdateWights(outputErrors, this->inputs);
 }
 
 

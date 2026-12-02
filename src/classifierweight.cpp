@@ -23,13 +23,17 @@ void ClassifierWeight::InitWeights(int currentLayerSize) {
         n = Rand(-bound,bound);
     }
 }
-void ClassifierWeight::UpdateWights(const std::vector<double> &errors,double neuronInput) {
-    if(weights.size() != errors.size()){
-        throw std::string("Invalid errors size. Weights size:\t" + std::to_string(weights.size()) + "\t and Errors size is:\t" + std::to_string(errors.size()));
+void ClassifierWeight::UpdateWights(const std::vector<double> &errors,const std::vector<double> &input) {
+    if(weights.size() != (input.size() * errors.size())){
+        throw std::string("Invalid errors size. Weights size:\t" + std::to_string(weights.size()) + "\t and Errors size is:\t" + std::to_string(input.size() * errors.size()));
     }
-    for(int i =0;i < weights.size();i++){
-        weights[i] += ((LR * errors[i]) * neuronInput);  
+    for(int j =0;j < input.size();j++){
+        for(int i =0;i < errors.size();i++){
+            int idx = j * errors.size() + i;
+            weights[idx] += ((LR * errors[i]) * input[j]);  
+        }
     }
+    
 }
 void ClassifierWeight::SetNeuronWeightsNumber(int number) {
     this->weights.resize(number,0.1);

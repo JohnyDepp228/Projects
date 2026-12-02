@@ -1,4 +1,4 @@
-#include <algorithm>
+
 #include <iostream> 
 #include <chrono>
 //#include "channel.h"
@@ -11,7 +11,10 @@ try{
     Classifier cl;
     std::vector<double> input(15,3.4);
     std::vector<double>  res = cl.Forward(input);
-    std::cout << *std::max_element(res.begin(), res.end());
+   
+
+    std::vector<double> error =  cl.Backpropagetion(res);
+    std::cout << error.size();
     }
 catch(std::string &msg){
         std::cout << msg;

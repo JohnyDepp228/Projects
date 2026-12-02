@@ -1,4 +1,5 @@
 #include "classifier.h"
+#include "classifierlayer.h"
 
 Classifier::Classifier()
 {
@@ -6,7 +7,7 @@ Classifier::Classifier()
     layers[0].SetWeightsSize(inputLayerSize, secondLayerSize);
     layers[1].SetWeightsSize(secondLayerSize,thridLayerSize);
     layers[2].SetWeightsSize(thridLayerSize, outputLayerSize);
-   // layers[3].SetWeightsSize(outputLayerSize,1);
+   
 }
 
 Classifier::~Classifier()
@@ -67,14 +68,18 @@ std::vector<double> Classifier::Backpropagetion(const std::vector<double> &outpu
     };
 
     // Output layer
-    std::vector<double> tempRes = layers[2].CalculateOutputLayerError(2,output);
+    ClassifierLayer lay;
+    std::vector<double> outError = lay.CalculateOutputLayerError(2, output);
+
+    std::vector<double> tempRes = layers[2].CalculateHiddenLayerError(outError);
+    layers[2].Backpropagetion(tempRes);
     if(HasNanOrInf(tempRes)){
         throw std::string("NaN/Inf in layer 0 before ReLU");
     }
     if(HasNanOrInf(tempRes)){
         throw std::string("NaN/Inf in layer 0 after ReLU");
     }
-    std::cout << "Layer size after 0:\t" << tempRes.size() << std::endl;
+    std::cout << "Error size after 2:\t" << tempRes.size() << std::endl;
     ShowVec(tempRes);
 
 
@@ -84,22 +89,21 @@ std::vector<double> Classifier::Backpropagetion(const std::vector<double> &outpu
     if(HasNanOrInf(tempRes2)){
         throw std::string("NaN/Inf in layer 1 before ReLU");
     }
-    if(HasNanOrInf(tempRes2)){
-        throw std::string("NaN/Inf in layer 1 after ReLU");
-    }
+    layers[1].Backpropagetion(tempRes2);
     std::cout << "Layer size after 1:\t" << tempRes2.size() << std::endl;
     ShowVec(tempRes2);
 
 
     // Input layer 
     tempRes = layers[0].CalculateHiddenLayerError(tempRes2);
+     layers[0].Backpropagetion(tempRes);
       if(HasNanOrInf(tempRes)){
         throw std::string("NaN/Inf in layer 2 before ReLU");
     }
     if(HasNanOrInf(tempRes)){
         throw std::string("NaN/Inf in layer 2 after ReLU");
     }
-    std::cout << "Layer size after 2:\t" << tempRes.size() << std::endl;
+    std::cout << "Layer size after 0:\t" << tempRes.size() << std::endl;
     ShowVec(tempRes);
     return tempRes;
 }

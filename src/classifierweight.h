@@ -17,7 +17,7 @@ public:
 
     void InitWeights(int currentLayerSize);
 
-    void UpdateWights(const std::vector<double> &errors,double neuronInput);
+    void UpdateWights(const std::vector<double> &errors,const std::vector<double> &input);
 
     //Setters 
 
