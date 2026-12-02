@@ -1,4 +1,5 @@
 #include "classifierweight.h"
+#include <random>
 
 ClassifierWeight::ClassifierWeight()
 {
@@ -8,6 +9,19 @@ ClassifierWeight::ClassifierWeight()
 ClassifierWeight::~ClassifierWeight()
 {
 
+}
+double ClassifierWeight::Rand(double leftBorder,double rightBorder) {
+    static std::random_device rd;
+    static std::mt19937 gen(rd());
+    std::uniform_real_distribution<double> dis(leftBorder,rightBorder);
+    return dis(gen);
+}
+void ClassifierWeight::InitWeights(int currentLayerSize) {
+    double bound = 4.0 / (double)currentLayerSize;
+
+    for(auto &n: weights){
+        n = Rand(-bound,bound);
+    }
 }
 void ClassifierWeight::UpdateWights(const std::vector<double> &errors,double neuronInput) {
     if(weights.size() != errors.size()){
@@ -41,3 +55,5 @@ double ClassifierWeight::GetWeight(int idx) const {
 double ClassifierWeight::GetBias(int idx) const {
     return this->bias[idx];
 }
+
+

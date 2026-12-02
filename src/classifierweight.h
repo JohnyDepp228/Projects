@@ -5,12 +5,17 @@
 #include <vector> 
 #include <cmath>
 #include <string>
+#include <random>
 
 class ClassifierWeight
 {
 public:
     ClassifierWeight();
     ~ClassifierWeight();
+
+    double Rand(double leftBorder,double rightBorder);
+
+    void InitWeights(int currentLayerSize);
 
     void UpdateWights(const std::vector<double> &errors,double neuronInput);
 
