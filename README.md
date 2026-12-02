@@ -37,9 +37,11 @@
 
 - [x] FC Weights & Biases Init
 
-- [x] Forward
+- [x] Forward with 1 layer
 
-- [ ] Softmax / Sigmoid activation (Выходной слой)
+- [x] Classifier forward with several layers
+
+- [x] Softmax / ReLu activation 
 
 - [x] Backpropagation (FC layer gradients)
 
@@ -104,7 +106,9 @@
 
 - [x] Classifier Softmax
 
-- [x] Classifier forward
+- [x] Classifier forward with one layer
+
+- [x] Classifier forward with several layers
 
 
 
