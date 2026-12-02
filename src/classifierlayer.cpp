@@ -17,6 +17,7 @@ void ClassifierLayer::SetWeightsSize( int currentLayerSize,int nextLayerSize) {
     this->currentLayerSize = currentLayerSize;
     this->nextLayerSize = nextLayerSize;
     weights.SetNeuronWeightsNumber(currentLayerSize * nextLayerSize);
+    weights.InitWeights(currentLayerSize);
 }
 
 int ClassifierLayer::Idx(int currentLayerNeuronIndex,int nextLayerNeuronIndex) {
@@ -26,7 +27,7 @@ int ClassifierLayer::Idx(int currentLayerNeuronIndex,int nextLayerNeuronIndex) {
 std::vector<double> ClassifierLayer::Forward(const std::vector<double> inputs) {
     this->inputs = inputs;
     if(inputs.size() != this->currentLayerSize){
-        throw std::string("Input size set incorrect.Input set:\t" +std::to_string(this->inputs.size()) + "and input layer sent size is:\t" + std::to_string(inputs.size()));
+        throw std::string("Input size set incorrect.Current layer size set:\t" +std::to_string(this->currentLayerSize) + "\tand input layer sent size is:\t" + std::to_string(inputs.size()));
     }
     
     std::vector<double> output(nextLayerSize,0.0);
@@ -91,4 +92,6 @@ std::vector<double> ClassifierLayer::CalculateHiddenLayerError(const std::vector
 
     return this->errors;
 }
+
+
 
