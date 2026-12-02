@@ -15,6 +15,9 @@ add_executable(CNN ./main.cpp
                     ./maps.cpp
                     ./channelmap.cpp
                     ./channel.cpp
+                    ./classifierlayer.cpp
+                    ./classifierweight.cpp
+                    ./classifier.cpp
               )
 
 
