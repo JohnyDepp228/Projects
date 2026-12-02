@@ -18,13 +18,6 @@ std::vector<double> Classifier::Forward(const std::vector<double> &input) {
         throw std::string("Invlaid size of input");
     }
 
-    auto ShowVec = [](const std::vector<double> &vec){
-        for(const auto &n :vec){
-            std::cout << n << " ";
-        }
-        std::cout << std::endl;
-    };
-
     // Input layer
     std::vector<double> tempRes = layers[0].Forward(input);
     if(HasNanOrInf(tempRes)){
@@ -34,8 +27,8 @@ std::vector<double> Classifier::Forward(const std::vector<double> &input) {
     if(HasNanOrInf(tempRes)){
         throw std::string("NaN/Inf in layer 0 after ReLU");
     }
-    std::cout << "Layer size after 0:\t" << tempRes.size() << std::endl;
-    ShowVec(tempRes);
+    
+   
     // Hidden layer 1
     std::vector<double> tempRes2 = layers[1].Forward(tempRes);
     if(HasNanOrInf(tempRes2)){
@@ -45,8 +38,7 @@ std::vector<double> Classifier::Forward(const std::vector<double> &input) {
     if(HasNanOrInf(tempRes2)){
         throw std::string("NaN/Inf in layer 1 after ReLU");
     }
-    std::cout << "Layer size after 1:\t" << tempRes2.size() << std::endl;
-    ShowVec(tempRes2);
+    
     // Output layer 
     tempRes = layers[2].Forward(tempRes2);
       if(HasNanOrInf(tempRes)){
@@ -56,8 +48,7 @@ std::vector<double> Classifier::Forward(const std::vector<double> &input) {
     if(HasNanOrInf(tempRes)){
         throw std::string("NaN/Inf in layer 2 after ReLU");
     }
-    std::cout << "Layer size after 2:\t" << tempRes.size() << std::endl;
-    ShowVec(tempRes);
+   
     return tempRes;
 }
 
