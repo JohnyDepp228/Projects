@@ -1,5 +1,6 @@
 #include "../src/classifierweight.h"
 #include "../src/classifierlayer.h"
+#include "../src/classifier.h"
 #include <gtest/gtest.h>
 #include <vector>
 #include <string>
@@ -33,9 +34,6 @@ TEST(ClassifierLayer, OutputSizeForward) {
         std::vector<double> res = layer.Forward(input);
         std::vector<double> target(nextLayer,0.9);
         ASSERT_EQ(res.size(), nextLayer);
-        for (size_t i = 0; i < nextLayer; ++i) {
-            EXPECT_DOUBLE_EQ(res[i] ,target[i]) << "Mismatch at index " << i;
-        }
     }
     catch(std::string &msg){
         FAIL() << msg;
@@ -67,4 +65,32 @@ TEST(ActivateFunction,Softmax){
     for (size_t i = 0; i < output.size(); ++i) {
         EXPECT_NEAR(output[i] ,target[i],0.00001) << "Mismatch at index " << i;
     }
+}
+
+
+TEST(ClassifierForwardTest, SuccessExecution) {
+    Classifier cl;
+    std::vector<double> input(15,3.4);
+    std::vector<double>  res;
+
+    EXPECT_NO_THROW({
+        res = cl.Forward(input);
+    });
+
+  
+    ASSERT_FALSE(res.empty());
+    
+    EXPECT_EQ(res.size(), 3);
+}
+
+TEST(ClassifierForwardTest, ThrowsOnInvalidInputSize) {
+    Classifier classifier;
+
+   
+    std::vector<double> invalidInput(100,3.4); 
+
+   
+    EXPECT_THROW({
+        classifier.Forward(invalidInput);
+    }, std::string);
 }

@@ -37,6 +37,7 @@ add_executable(Classifier_tests ./test.cpp
 target_sources(Classifier_tests PRIVATE 
     "${CMAKE_SOURCE_DIR}/../../src/classifierweight.cpp"
     "${CMAKE_SOURCE_DIR}/../../src/classifierlayer.cpp"
+    "${CMAKE_SOURCE_DIR}/../../src/classifier.cpp"
    
 )
 
