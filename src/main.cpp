@@ -9,7 +9,7 @@ int main() {
    auto start = std::chrono::high_resolution_clock::now();
 try{
     Classifier cl;
-    std::vector<double> input(15,3.4);
+    std::vector<double> input(20,3.4);
     std::vector<double>  res = cl.Forward(input);
    
 

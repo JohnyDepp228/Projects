@@ -20,6 +20,10 @@ void ClassifierLayer::SetWeightsSize( int currentLayerSize,int nextLayerSize) {
     weights.InitWeights(currentLayerSize);
 }
 
+std::vector<double> ClassifierLayer::GetBeforeReLu() const {
+    return this->beforeReLu;
+}
+
 int ClassifierLayer::Idx(int currentLayerNeuronIndex,int nextLayerNeuronIndex) {
     return currentLayerNeuronIndex * nextLayerSize + nextLayerNeuronIndex;
 }
@@ -47,7 +51,7 @@ double ClassifierLayer::ReLu(double data) {
 }
 
 double ClassifierLayer::DiractiveReLu(double data) {
-    return (data > 0.0) ? 1 : 0.0;
+    return (data > 0.0) ? 1.0 : 0.0;
 }
 
 void ClassifierLayer::ApplyReLu(std::vector<double> &output) {
@@ -68,27 +72,45 @@ void ClassifierLayer::ApplySoftmax(std::vector<double> &output) {
 
 std::vector<double> ClassifierLayer::CalculateOutputLayerError(int correctneuronIdx,const std::vector<double> &output) {
 
-    errors.resize(output.size());
+    outputErrors.resize(output.size());
 
-    for(int i =0;i < errors.size();i ++ ){
+    for(int i =0;i < outputErrors.size();i ++ ){
         double target = (i == correctneuronIdx) ? 1.0 : 0.0;
     
-        errors[i] = target - output[i]; 
+        outputErrors[i] = target - output[i]; 
     }
 
-    return errors;
+    return outputErrors;
 }
 
-std::vector<double> ClassifierLayer::CalculateHiddenLayerError(const std::vector<double> &errors) {
+std::vector<double> ClassifierLayer::CalculateHiddenLayerError(const std::vector<double> &errors,const std::vector<double> &beforeReLu) {
+    if(beforeReLu.size() != currentLayerSize){
+        throw std::string("BeforeReLu size incorrect. BeforeReLu size:\t" + std::to_string(beforeReLu.size()) + "\tCurrentLayer size is: " + std::to_string(currentLayerSize));
+    }
+     if(errors.size() != nextLayerSize){
+        throw std::string("errors size incorrect. errors size:\t" + std::to_string(beforeReLu.size()) + "\nextLayerSize size is: " + std::to_string(currentLayerSize));
+    }
     for(int i = 0; i < currentLayerSize;   i ++){
         double sum = 0.0;
-        for(int j = 0; j < errors.size(); j++){
+        for(int j = 0; j < nextLayerSize; j++){
             sum += errors[j] * weights.GetWeight(Idx(i,j)); 
         }
         this->errors[i] = sum * DiractiveReLu(beforeReLu[i]);
     }
 
     return this->errors;
+}
+
+std::vector<double> ClassifierLayer::CalculateInputLayerError(const std::vector<double> &errors) {
+    std::vector<double> inputErrors(currentLayerSize,0.0);
+    for(int i = 0; i < currentLayerSize;   i ++){
+        double sum = 0.0;
+        for(int j = 0; j < errors.size(); j++){
+            inputErrors[i] += errors[j] * weights.GetWeight(Idx(i,j)); 
+        }
+    }
+
+    return inputErrors;
 }
 
 void ClassifierLayer::Backpropagetion(const std::vector<double> &outputErrors) {

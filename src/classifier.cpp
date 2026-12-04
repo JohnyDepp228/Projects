@@ -4,9 +4,10 @@
 Classifier::Classifier()
 {
     layers.resize(numOfLayers);
-    layers[0].SetWeightsSize(inputLayerSize, secondLayerSize);
-    layers[1].SetWeightsSize(secondLayerSize,thridLayerSize);
-    layers[2].SetWeightsSize(thridLayerSize, outputLayerSize);
+    layers[0].SetWeightsSize(inputLayerSize, firstLayerSize);
+    layers[1].SetWeightsSize(firstLayerSize,secondLayerSize);
+    layers[2].SetWeightsSize(secondLayerSize, thridLayerSize);
+    layers[3].SetWeightsSize(thridLayerSize, outputLayerSize);
    
 }
 
@@ -49,8 +50,14 @@ std::vector<double> Classifier::Forward(const std::vector<double> &input) {
     if(HasNanOrInf(tempRes)){
         throw std::string("NaN/Inf in layer 2 after ReLU");
     }
+
+    tempRes2 = layers[3].Forward(tempRes);
+    layers[3].ApplySoftmax(tempRes2);
+    if(HasNanOrInf(tempRes2)){
+        throw std::string("NaN/Inf in layer 2 after ReLU");
+    }
    
-    return tempRes;
+    return tempRes2;
 }
 
 bool Classifier::HasNanOrInf(const std::vector<double> &vec) {
@@ -60,50 +67,35 @@ bool Classifier::HasNanOrInf(const std::vector<double> &vec) {
 
 std::vector<double> Classifier::Backpropagetion(const std::vector<double> &output) {
 
-    auto ShowVec = [](const std::vector<double> &vec){
-        for(const auto &n :vec){
-            std::cout << n << " ";
-        }
-        std::cout << std::endl;
-    };
-
-    // Output layer
-    ClassifierLayer lay;
-    std::vector<double> outError = lay.CalculateOutputLayerError(2, output);
-
-    std::vector<double> tempRes = layers[2].CalculateHiddenLayerError(outError);
-    layers[2].Backpropagetion(tempRes);
-    if(HasNanOrInf(tempRes)){
-        throw std::string("NaN/Inf in layer 0 before ReLU");
+    std::vector<double> outputError = layers[3].CalculateOutputLayerError(2,output);
+    if(HasNanOrInf(outputError)){
+        throw std::string("Output Errors has inf/Nan");
     }
-    if(HasNanOrInf(tempRes)){
-        throw std::string("NaN/Inf in layer 0 after ReLU");
+    std::vector<double> hiddenLayer3 = layers[3].CalculateHiddenLayerError(outputError, layers[2].GetBeforeReLu());
+    if(HasNanOrInf(hiddenLayer3)){
+        throw std::string("hiddenLayer3 Errors has inf/Nan");
     }
-    std::cout << "Error size after 2:\t" << tempRes.size() << std::endl;
-    ShowVec(tempRes);
-
-
-
-    // Hidden layer 2
-    std::vector<double> tempRes2 = layers[1].CalculateHiddenLayerError(tempRes);
-    if(HasNanOrInf(tempRes2)){
-        throw std::string("NaN/Inf in layer 1 before ReLU");
+    std::vector<double> hiddenLayer2 = layers[2].CalculateHiddenLayerError(hiddenLayer3, layers[1].GetBeforeReLu());
+    if(HasNanOrInf(hiddenLayer2)){
+        throw std::string("hiddenLayer2 Errors has inf/Nan");
     }
-    layers[1].Backpropagetion(tempRes2);
-    std::cout << "Layer size after 1:\t" << tempRes2.size() << std::endl;
-    ShowVec(tempRes2);
-
-
-    // Input layer 
-    tempRes = layers[0].CalculateHiddenLayerError(tempRes2);
-     layers[0].Backpropagetion(tempRes);
-      if(HasNanOrInf(tempRes)){
-        throw std::string("NaN/Inf in layer 2 before ReLU");
+    std::vector<double> hiddenLayer1 = layers[1].CalculateHiddenLayerError(hiddenLayer2, layers[0].GetBeforeReLu());
+    if(HasNanOrInf(hiddenLayer1)){
+        throw std::string("hiddenLayer1 Errors has inf/Nan");
     }
-    if(HasNanOrInf(tempRes)){
-        throw std::string("NaN/Inf in layer 2 after ReLU");
+    std::vector<double> inputError = layers[0].CalculateInputLayerError(hiddenLayer1);
+    if(HasNanOrInf(inputError)){
+        throw std::string("InputError Errors has inf/Nan");
     }
-    std::cout << "Layer size after 0:\t" << tempRes.size() << std::endl;
-    ShowVec(tempRes);
-    return tempRes;
+    layers[3].Backpropagetion(outputError);
+
+    layers[2].Backpropagetion(hiddenLayer3);
+
+    layers[1].Backpropagetion(hiddenLayer2);
+
+    layers[0].Backpropagetion(hiddenLayer1);
+
+  
+    
+    return inputError;
 }

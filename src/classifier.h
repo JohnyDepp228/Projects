@@ -19,9 +19,10 @@ public:
     std::vector<double> Backpropagetion(const std::vector<double> &output);
 
 private:
-    const int numOfLayers = 3;
+    const int numOfLayers = 4;
     std::vector<ClassifierLayer> layers;
-    const int inputLayerSize = 15;
+    const int inputLayerSize = 20;
+    const int firstLayerSize = 15;
     const int secondLayerSize = 10;
     const int thridLayerSize = 5;
     const int outputLayerSize = 3;

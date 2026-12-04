@@ -10,8 +10,7 @@ public:
     ClassifierLayer();
     ~ClassifierLayer();
 
-    void SetWeightsSize( int currentLayerSize,int nextLayerSize);
-
+    
     int Idx(int currentLayerNeuronIndex,int nextLayerNeuronIndex);
 
     std::vector<double> Forward(const std::vector<double> inputs);
@@ -26,13 +25,24 @@ public:
 
     std::vector<double> CalculateOutputLayerError(int correctneuronIdx,const std::vector<double> &output);
 
-    std::vector<double> CalculateHiddenLayerError(const std::vector<double> &errors);
+    std::vector<double> CalculateHiddenLayerError(const std::vector<double> &errors,const std::vector<double> &beforeReLu);
+
+    std::vector<double> CalculateInputLayerError(const std::vector<double> &errors);
 
     void Backpropagetion(const std::vector<double> &outputErrors);
+
+    //Setters
+
+    void SetWeightsSize( int currentLayerSize,int nextLayerSize);
+
+    //Getters
+
+    std::vector<double> GetBeforeReLu() const;
 
 private:
     std::vector<double> inputs;
     std::vector<double> errors;
+    std::vector<double> outputErrors;
     std::vector<double> beforeReLu;
     ClassifierWeight weights;
     int currentLayerSize = 1;
