@@ -11,11 +11,11 @@ TEST(ClassifierWeight, UpdateWeights) {
     int neuronsNumber = 9;
     weights.SetNeuronWeightsNumber(neuronsNumber);
     std::vector<double> errors(neuronsNumber,2.0);
-    double input = 1.0;
+    std::vector<double> input = {1.0};
     std::vector<double> target(neuronsNumber);
     std::vector<double> weightLayer = weights.GetNeuronWeights();
     for(int i = 0;i < neuronsNumber;i++){
-        target[i] = weightLayer[i] + (LR * errors[0]) * input;
+        target[i] = weightLayer[i] + (LR * errors[0]) * input[0];
     }
     weights.UpdateWights(errors,input);
     std::vector<double> res = weights.GetNeuronWeights();
@@ -70,7 +70,7 @@ TEST(ActivateFunction,Softmax){
 
 TEST(ClassifierForwardTest, SuccessExecution) {
     Classifier cl;
-    std::vector<double> input(15,3.4);
+    std::vector<double> input(20,3.4);
     std::vector<double>  res;
 
     EXPECT_NO_THROW({
@@ -93,4 +93,13 @@ TEST(ClassifierForwardTest, ThrowsOnInvalidInputSize) {
     EXPECT_THROW({
         classifier.Forward(invalidInput);
     }, std::string);
+}
+
+TEST(ClassifierBackpropagetionTest, SuccessExecution) {
+    Classifier cl;
+    std::vector<double> input(20,3.4);
+    std::vector<double>  res = cl.Forward(input);
+    std::vector<double> error =  cl.Backpropagetion(res);
+    
+    EXPECT_EQ(error.size(), input.size());
 }
