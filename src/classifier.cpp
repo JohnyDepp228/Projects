@@ -1,5 +1,6 @@
 #include "classifier.h"
 #include "classifierlayer.h"
+#include <string>
 
 Classifier::Classifier()
 {
@@ -26,38 +27,16 @@ std::vector<double> Classifier::Forward(const std::vector<double> &input) {
         throw std::string("NaN/Inf in layer 0 before ReLU");
     }
     layers[0].ApplyReLu(tempRes);
-    if(HasNanOrInf(tempRes)){
-        throw std::string("NaN/Inf in layer 0 after ReLU");
-    }
-    
-   
-    // Hidden layer 1
-    std::vector<double> tempRes2 = layers[1].Forward(tempRes);
-    if(HasNanOrInf(tempRes2)){
-        throw std::string("NaN/Inf in layer 1 before ReLU");
-    }
-    layers[1].ApplyReLu(tempRes2);
-    if(HasNanOrInf(tempRes2)){
-        throw std::string("NaN/Inf in layer 1 after ReLU");
-    }
-    
-    // Output layer 
-    tempRes = layers[2].Forward(tempRes2);
-      if(HasNanOrInf(tempRes)){
-        throw std::string("NaN/Inf in layer 2 before ReLU");
-    }
-    layers[2].ApplySoftmax(tempRes);
-    if(HasNanOrInf(tempRes)){
-        throw std::string("NaN/Inf in layer 2 after ReLU");
-    }
-
-    tempRes2 = layers[3].Forward(tempRes);
-    layers[3].ApplySoftmax(tempRes2);
-    if(HasNanOrInf(tempRes2)){
-        throw std::string("NaN/Inf in layer 2 after ReLU");
+    for(int i = 1; i < layers.size(); i++){
+            tempRes = layers[i].Forward(tempRes);
+        if(HasNanOrInf(tempRes)){
+            throw std::string("NaN/Inf in layer\t" + std::to_string(i) +"\tbefore ReLU");
+        }
+            layers[i].ApplyReLu(tempRes);
     }
    
-    return tempRes2;
+   
+    return tempRes;
 }
 
 bool Classifier::HasNanOrInf(const std::vector<double> &vec) {
@@ -66,36 +45,38 @@ bool Classifier::HasNanOrInf(const std::vector<double> &vec) {
 }
 
 std::vector<double> Classifier::Backpropagetion(const std::vector<double> &output) {
-
-    std::vector<double> outputError = layers[3].CalculateOutputLayerError(2,output);
-    if(HasNanOrInf(outputError)){
-        throw std::string("Output Errors has inf/Nan");
+    std::vector<std::vector<double>> layersErrors(layers.size());
+    std::vector<double> error = layers[layers.size() - 1].CalculateOutputLayerError(2,output);
+    layersErrors[layers.size() - 1] = error;
+    for(int i = layers.size() - 1; i >= 1;i --){
+        error = layers[i].CalculateHiddenLayerError(error, layers[i - 1].GetBeforeReLu());
+        if(HasNanOrInf(error)){
+            throw std::string("Errors has inf/Nan on layer " + std::to_string(i));
+        }
+        layersErrors[i - 1] = error;
     }
-    std::vector<double> hiddenLayer3 = layers[3].CalculateHiddenLayerError(outputError, layers[2].GetBeforeReLu());
-    if(HasNanOrInf(hiddenLayer3)){
-        throw std::string("hiddenLayer3 Errors has inf/Nan");
+    error =  layers[0].CalculateInputLayerError(error);
+    if(HasNanOrInf(error)){
+        throw std::string("Errors has inf/Nan on layer 0");
     }
-    std::vector<double> hiddenLayer2 = layers[2].CalculateHiddenLayerError(hiddenLayer3, layers[1].GetBeforeReLu());
-    if(HasNanOrInf(hiddenLayer2)){
-        throw std::string("hiddenLayer2 Errors has inf/Nan");
+
+
+     for(int i = layers.size() - 1; i >= 0;i --){
+        layers[i].Backpropagetion(layersErrors[i]);
     }
-    std::vector<double> hiddenLayer1 = layers[1].CalculateHiddenLayerError(hiddenLayer2, layers[0].GetBeforeReLu());
-    if(HasNanOrInf(hiddenLayer1)){
-        throw std::string("hiddenLayer1 Errors has inf/Nan");
+    return error;
+}
+
+void Classifier::SetLayerSize(int numberOfLayers) {
+    this->numOfLayers = numberOfLayers;
+    this->layersSize.resize(numberOfLayers);
+    for(int i = 0; i < layersSize.size(); i++ ){
+        std::cout << "Enter layer\t" << i << "\tsize:\t";
+        std::cin >> layersSize[i];
+        std::cout << std::endl;
     }
-    std::vector<double> inputError = layers[0].CalculateInputLayerError(hiddenLayer1);
-    if(HasNanOrInf(inputError)){
-        throw std::string("InputError Errors has inf/Nan");
+    layers.resize(numberOfLayers);
+    for(int i = 0; i < layers.size() - 1;i++){
+        layers[i].SetWeightsSize(layersSize[i], layersSize[i+1]);
     }
-    layers[3].Backpropagetion(outputError);
-
-    layers[2].Backpropagetion(hiddenLayer3);
-
-    layers[1].Backpropagetion(hiddenLayer2);
-
-    layers[0].Backpropagetion(hiddenLayer1);
-
-  
-    
-    return inputError;
 }

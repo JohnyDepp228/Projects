@@ -13,7 +13,7 @@ public:
     
     int Idx(int currentLayerNeuronIndex,int nextLayerNeuronIndex);
 
-    std::vector<double> Forward(const std::vector<double> inputs);
+    std::vector<double> Forward(const std::vector<double> &inputs);
 
     double ReLu(double data);
 

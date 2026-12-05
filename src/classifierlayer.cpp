@@ -28,7 +28,7 @@ int ClassifierLayer::Idx(int currentLayerNeuronIndex,int nextLayerNeuronIndex) {
     return currentLayerNeuronIndex * nextLayerSize + nextLayerNeuronIndex;
 }
 
-std::vector<double> ClassifierLayer::Forward(const std::vector<double> inputs) {
+std::vector<double> ClassifierLayer::Forward(const std::vector<double> &inputs) {
     this->inputs = inputs;
     if(inputs.size() != this->currentLayerSize){
         throw std::string("Input size set incorrect.Current layer size set:\t" +std::to_string(this->currentLayerSize) + "\tand input layer sent size is:\t" + std::to_string(inputs.size()));
@@ -88,7 +88,7 @@ std::vector<double> ClassifierLayer::CalculateHiddenLayerError(const std::vector
         throw std::string("BeforeReLu size incorrect. BeforeReLu size:\t" + std::to_string(beforeReLu.size()) + "\tCurrentLayer size is: " + std::to_string(currentLayerSize));
     }
      if(errors.size() != nextLayerSize){
-        throw std::string("errors size incorrect. errors size:\t" + std::to_string(beforeReLu.size()) + "\nextLayerSize size is: " + std::to_string(currentLayerSize));
+        throw std::string("errors size incorrect. errors size:\t" + std::to_string(beforeReLu.size()) + "\n nextLayerSize size is: " + std::to_string(currentLayerSize));
     }
     for(int i = 0; i < currentLayerSize;   i ++){
         double sum = 0.0;

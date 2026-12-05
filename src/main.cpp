@@ -11,10 +11,8 @@ try{
     Classifier cl;
     std::vector<double> input(20,3.4);
     std::vector<double>  res = cl.Forward(input);
-   
-
     std::vector<double> error =  cl.Backpropagetion(res);
-    std::cout << error.size();
+    std::cout << "Error size:" << error.size() << std::endl;
     }
 catch(std::string &msg){
         std::cout << msg;
