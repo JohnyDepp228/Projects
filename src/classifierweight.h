@@ -19,6 +19,8 @@ public:
 
     void UpdateWights(const std::vector<double> &errors,const std::vector<double> &input);
 
+    void UpdateBias(const std::vector<double> &errors);
+
     //Setters 
 
     void SetNeuronWeightsNumber(int number);

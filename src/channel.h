@@ -26,6 +26,7 @@ private:
     std::vector<ChannelMap> channelMaps;
     std::vector<double> imgMatrix; 
     int size = 1;
+    bool init = false;
 };
 
 std::vector<double> operator+ (const std::vector<double> &vec1,const std::vector<double> &vec2);

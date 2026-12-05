@@ -142,7 +142,7 @@ void Filters::LearnFilters(const std::vector<double> &mapOfSigns,const std::vect
     if(HasNanOrInf(filtersError)){
         throw std::string("filtersError matrix has invalid data in");
     }
-    filter = (*this) - filtersError;
+    filter = (*this) + filtersError;
 }
 
 std::vector<double> Filters::FindMapForPrevLayer(const std::vector<double> &errorMap) {
@@ -169,6 +169,19 @@ std::vector<double> Filters::operator-(const std::vector<double> &filtersError) 
         std::vector<double> res(filter.size());
         for(int i =0;i < filter.size();i++){
             res[i] = filter[i] - (LR * filtersError[i]);
+        }
+        return res;
+    }
+}
+
+std::vector<double> Filters::operator+(const std::vector<double> &filtersError) {
+    if(filtersError.size() != filter.size()){
+        throw std::string("Invalid size of filtersError vector(filters learning)");
+    }
+    else{
+        std::vector<double> res(filter.size());
+        for(int i =0;i < filter.size();i++){
+            res[i] = filter[i] + (LR * filtersError[i]);
         }
         return res;
     }

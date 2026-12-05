@@ -27,6 +27,8 @@ public:
 
     std::vector<double> operator-(const std::vector<double> &filtersError);
 
+    std::vector<double> operator+(const std::vector<double> &filtersError);
+
     std::vector<double> Padding(const std::vector<double> &);
 
     //Setters

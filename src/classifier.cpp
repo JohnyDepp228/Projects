@@ -27,14 +27,15 @@ std::vector<double> Classifier::Forward(const std::vector<double> &input) {
         throw std::string("NaN/Inf in layer 0 before ReLU");
     }
     layers[0].ApplyReLu(tempRes);
-    for(int i = 1; i < layers.size(); i++){
+    for(int i = 1; i < layers.size() - 1; i++){
             tempRes = layers[i].Forward(tempRes);
         if(HasNanOrInf(tempRes)){
             throw std::string("NaN/Inf in layer\t" + std::to_string(i) +"\tbefore ReLU");
         }
             layers[i].ApplyReLu(tempRes);
     }
-   
+    tempRes = layers[layers.size() - 1].Forward(tempRes);
+    layers[layers.size() - 1].ApplySoftmax(tempRes);
    
     return tempRes;
 }
@@ -44,9 +45,9 @@ bool Classifier::HasNanOrInf(const std::vector<double> &vec) {
     	return false;
 }
 
-std::vector<double> Classifier::Backpropagetion(const std::vector<double> &output) {
+std::vector<double> Classifier::Backpropagetion(const std::vector<double> &output,int correctneuronIdx) {
     std::vector<std::vector<double>> layersErrors(layers.size());
-    std::vector<double> error = layers[layers.size() - 1].CalculateOutputLayerError(2,output);
+    std::vector<double> error = layers[layers.size() - 1].CalculateOutputLayerError(correctneuronIdx,output);
     layersErrors[layers.size() - 1] = error;
     for(int i = layers.size() - 1; i >= 1;i --){
         error = layers[i].CalculateHiddenLayerError(error, layers[i - 1].GetBeforeReLu());

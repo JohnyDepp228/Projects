@@ -118,12 +118,12 @@ std::vector<double> Maps::operator* (const std::vector<double> &reversePoolingMa
 }
 
 std::vector<double> Maps::operator+ (const std::vector<double> &Map) const {
-    if(this->mapBeforeActivateFunction.size() != Map.size()){
-        throw std::string("Can't multi maps with different size");
+    if(this->mapOfsigns.size() != Map.size()){
+        throw std::string("Can't plus maps with different size");
     }
     else{
-        std::vector<double> res(mapBeforeActivateFunction.size());
-        for(int i = 0;i < mapBeforeActivateFunction.size();i++){
+        std::vector<double> res(mapOfsigns.size());
+        for(int i = 0;i < mapOfsigns.size();i++){
             res[i] = mapOfsigns[i] + Map[i];
         }
         return res;

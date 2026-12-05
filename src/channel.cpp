@@ -21,10 +21,12 @@ std::vector<Maps> Channel::Forward(const std::vector<Maps> &images) {
     if(size <= 0){
         throw std::string("Invalid channel size");
     }
-    for(int i =0;i < size;i++){
+    if(!init){
+        for(int i =0;i < size;i++){
         channelMaps[i].InitializeChannelParametrs(images.size());
+        }
+        init = true;
     }
-    
     std::vector<Maps> res(size);
     std::vector<double> temp;
     for(int i =0;i < size;i++){

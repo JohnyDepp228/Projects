@@ -24,12 +24,11 @@ std::vector<double> CNN::Forward(const std::vector<double> &image) {
     map = channels[this->channelsNum - 1].Forward(map);
     std::cout << "Channel " << this->channelsNum - 1 << " map size " << map[0].GetMapOfSigns().size() << std::endl;
     std::vector<double> input =  channels[this->channelsNum - 1].GMPClassifier();
-    cl.Forward(input);
-    return cl.Forward(input);
+    return  cl.Forward(input);
 }
 
 void CNN::Backpropagetion(const std::vector<double> &output) {
-     std::vector<double> flatError = cl.Backpropagetion(output); 
+     std::vector<double> flatError = cl.Backpropagetion(output,2); 
 
     size_t numMaps = flatError.size(); 
     

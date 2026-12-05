@@ -16,10 +16,10 @@ public:
 
     bool HasNanOrInf(const std::vector<double> &vec);
 
-    std::vector<double> Backpropagetion(const std::vector<double> &output);
+    std::vector<double> Backpropagetion(const std::vector<double> &output,int correctneuronIdx);
 
     //Setters
-    
+
     void SetLayerSize(int numberOfLayers);
 
 private:
