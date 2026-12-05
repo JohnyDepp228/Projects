@@ -75,7 +75,7 @@ void Maps::ApplyDiractivateFunction() {
 
 std::vector<double> Maps::ReversePooling(const std::vector<double> &mapOfErrors) {
     if(mapOfErrors.size() != pooledValuesIdx.size()){
-        throw std::string("Invalid error map size sent");
+        throw std::string("Invalid error map size sent in reverse pooling");
     }
     else{
         std::vector<double> reversedPoolingMap(this->mapBeforeActivateFunction.size(), 0.0);

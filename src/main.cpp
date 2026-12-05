@@ -1,18 +1,17 @@
 
 #include <iostream> 
 #include <chrono>
-//#include "channel.h"
-#include "classifier.h"
+#include "cnn.h"
 
 
 int main() {
    auto start = std::chrono::high_resolution_clock::now();
 try{
-    Classifier cl;
-    std::vector<double> input(20,3.4);
-    std::vector<double>  res = cl.Forward(input);
-    std::vector<double> error =  cl.Backpropagetion(res);
-    std::cout << "Error size:" << error.size() << std::endl;
+    CNN cn;
+    std::vector<double> image(256,1.3);
+    std::vector<double> output = cn.Forward(image);
+    std::cout << output.size() << std::endl;
+    cn.Backpropagetion(output);
     }
 catch(std::string &msg){
         std::cout << msg;

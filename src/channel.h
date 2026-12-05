@@ -20,6 +20,8 @@ public:
 
     void SetSize(int size);
 
+    std::vector<double> GMPClassifier();
+
 private:
     std::vector<ChannelMap> channelMaps;
     std::vector<double> imgMatrix; 

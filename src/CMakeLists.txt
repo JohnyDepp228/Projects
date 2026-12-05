@@ -10,7 +10,7 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang
     add_compile_options(-finput-charset=UTF-8 -fexec-charset=UTF-8)
 endif()
 
-add_executable(CNN ./main.cpp
+add_executable(CNN  ./main.cpp
                     ./filters.cpp
                     ./maps.cpp
                     ./channelmap.cpp
@@ -18,6 +18,7 @@ add_executable(CNN ./main.cpp
                     ./classifierlayer.cpp
                     ./classifierweight.cpp
                     ./classifier.cpp
+                    ./cnn.cpp
               )
 
 

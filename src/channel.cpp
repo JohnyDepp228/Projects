@@ -1,4 +1,5 @@
 #include "channel.h"
+#include <string>
 
 Channel::Channel()
 {
@@ -37,6 +38,10 @@ std::vector<Maps> Channel::Forward(const std::vector<Maps> &images) {
 std::vector<Maps> Channel::Backpropagetion(const std::vector<Maps>&errorMaps) {
     std::vector<std::vector<Maps>> temp(size);
     Maps resMap;
+    if(size != errorMaps.size()){
+        throw std::string("Size of error maps doesn't equel to channel size. Error size: " + std::to_string(errorMaps.size())
+        + " Channel size: " + std::to_string(size));
+    }
     for(int i = 0; i < size;i ++){
         temp[i] = channelMaps[i].Baсkpropagetion(errorMaps[i].GetMapOfErrors());
     }
@@ -67,4 +72,13 @@ std::vector<double> operator+ (const std::vector<double> &vec1,const std::vector
 void Channel::SetSize(int size) {
     this->size = size;
     channelMaps.resize(size);
+}
+
+std::vector<double> Channel::GMPClassifier(){
+    std::vector<double> res(size);
+    for(int i =0;i < size;i++){
+        res[i] = channelMaps[i].GetGMP();
+    }
+
+    return res;
 }

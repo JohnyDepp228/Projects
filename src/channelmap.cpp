@@ -69,6 +69,10 @@ std::vector<double> ChannelMap::Forward(const std::vector<Maps> &images) {
     return this->map.GetMapOfSigns();
 }
 
+double ChannelMap::GetGMP(){
+    return this->map.GMP();
+}
+
 std::vector<Maps> ChannelMap::Baсkpropagetion(const std::vector<double>&errorMaps) {
     if(map.GetMapOfSigns().size() != errorMaps.size()){
         throw std::string("Error map size didn't match with maps size. Where mapOfSignsSize:\t" + std::to_string(map.GetMapOfSigns().size())

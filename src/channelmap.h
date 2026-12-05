@@ -14,7 +14,7 @@ public:
     void InitializeChannelParametrs(unsigned int);
     std::vector<double> Forward(const std::vector<Maps>&);
     std::vector<Maps> Baсkpropagetion(const std::vector<double>&);
-    
+    double GetGMP();
 
     //Getters
 
