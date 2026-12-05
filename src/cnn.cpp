@@ -30,21 +30,17 @@ std::vector<double> CNN::Forward(const std::vector<double> &image) {
 
 void CNN::Backpropagetion(const std::vector<double> &output) {
      std::vector<double> flatError = cl.Backpropagetion(output); 
-    
-    // Количество карт ошибок должно строго совпадать с количеством фильтров 
-    // в последнем канале сети (размер flatError равен 20)
+
     size_t numMaps = flatError.size(); 
     
     std::vector<Maps> errorMaps(numMaps);
     
-    // Для каждого фильтра создаем свою карту ошибок, 
-    // внутри которой лежит вектор из ОДНОГО элемента (размер 1)
     for(size_t m = 0; m < numMaps; m++) {
-        std::vector<double> singleError = { flatError[m], flatError[m], flatError[m], flatError[m] };
+        std::vector<double> singleError = { flatError[m]};
         errorMaps[m].SetErrorMap(singleError); 
     }
     
-    // Передаем массив из 20 карт в каналы
+   
     std::vector<Maps> map = errorMaps;
     for(int i = this->channelsNum - 1; i >= 0; i--) {
         std::cout << "Start backprop on layer " << i << std::endl;

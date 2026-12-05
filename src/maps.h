@@ -32,6 +32,7 @@ public:
 
     void FindMapForLearning(const std::vector<double> &mapOfErrors);
 
+    void FindMapForLearningGMP(double error);
     //Setters 
     void SetHeight(unsigned int height);
 

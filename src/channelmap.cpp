@@ -74,11 +74,16 @@ double ChannelMap::GetGMP(){
 }
 
 std::vector<Maps> ChannelMap::Baсkpropagetion(const std::vector<double>&errorMaps) {
-    if(map.GetMapOfSigns().size() != errorMaps.size()){
+    if(errorMaps.size() == 1){
+        map.FindMapForLearningGMP(errorMaps[0]);
+    }
+    else {
+        if(map.GetMapOfSigns().size() != errorMaps.size()){
         throw std::string("Error map size didn't match with maps size. Where mapOfSignsSize:\t" + std::to_string(map.GetMapOfSigns().size())
         + "\tand errorMaps size is:\t" + std::to_string(errorMaps.size()));
     }
-    map.FindMapForLearning(errorMaps);
+        map.FindMapForLearning(errorMaps);
+    }
     std::vector<Maps> errorOfMap(filters.size());
         for(int i = 0;i < filters.size();i++){
             if(this->imagesInputBeforeActivateFunction[i].GetHeight() < filters[i].GetHeight() ||

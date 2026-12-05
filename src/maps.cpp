@@ -137,6 +137,19 @@ void Maps::FindMapForLearning(const std::vector<double> &mapOfErrors) {
     this->mapErrorHeight = this->mapErrorWidth = std::sqrt(mapOfErrors.size());
 }
 
+void Maps::FindMapForLearningGMP(double error) {
+    std::vector<double> reversedAfterGMP(this->mapBeforeActivateFunction.size(),0.0);
+    if (this->GMPIdx < reversedAfterGMP.size()) {
+        reversedAfterGMP[this->GMPIdx] = error;
+    }
+    
+    ApplyDiractivateFunction(); 
+    
+    this->mapOfErrors = (*this) * reversedAfterGMP;
+    
+    this->mapErrorHeight = this->mapErrorWidth = std::sqrt(this->mapOfErrors.size());
+}
+
 void Maps::SetHeight(unsigned int height) { this->mapHeight = height; }
 
 void Maps::SetWidth(unsigned int width) { this->mapWidth = width; }
