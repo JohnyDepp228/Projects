@@ -26,7 +26,7 @@ TEST(ClassifierWeight, UpdateWeights) {
 
 TEST(ClassifierLayer, OutputSizeForward) {
     ClassifierLayer layer;
-    int currentLayer = 3;
+    int currentLayer = 20;
     int nextLayer = 2;
     std::vector<double> input(currentLayer,1.0);
     layer.SetWeightsSize(currentLayer,nextLayer);
