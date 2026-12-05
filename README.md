@@ -31,9 +31,11 @@
 
 - [x] Input error pass to convolution layer (dx для предыдущего слоя)
 
+- [ ] GMP spreading after fullyconnected layer
+
 ## Classifier
 
-- [ ] Flatten layer (Maps to 1D Vector)
+- [x] Flatten layer (Maps to 1D Vector)
 
 - [x] FC Weights & Biases Init
 
