@@ -31,7 +31,7 @@
 
 - [x] Input error pass to convolution layer (dx для предыдущего слоя)
 
-- [ ] GMP spreading after fullyconnected layer
+- [x] GMP spreading after fullyconnected layer
 
 ## Classifier
 
@@ -53,10 +53,11 @@
 
 - [x] Cross-Entropy Loss (Прямой ход и градиент)
 
-- [ ] Optimizer (SGD / Adam)
+- [x] Optimizer (SGD / Adam)
 
 - [ ] Train Loop (Эпохи)
 
+- [ ] Start work with small dataset 3 classes and 50 images for each class
 
 ## Tests
 
