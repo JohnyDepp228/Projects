@@ -19,16 +19,16 @@ std::vector<double> CNN::Forward(const std::vector<double> &image) {
     map[0].SetMap(image);
     for(int i = 0;i < this->channelsNum - 1;i++){
         map = channels[i].Forward(map);
-        std::cout << "Channel " << i << " map size " << map[0].GetMapOfSigns().size() << std::endl;
+      
     }
     map = channels[this->channelsNum - 1].Forward(map);
-    std::cout << "Channel " << this->channelsNum - 1 << " map size " << map[0].GetMapOfSigns().size() << std::endl;
+   
     std::vector<double> input =  channels[this->channelsNum - 1].GMPClassifier();
     return  cl.Forward(input);
 }
 
-void CNN::Backpropagetion(const std::vector<double> &output) {
-     std::vector<double> flatError = cl.Backpropagetion(output,2); 
+void CNN::Backpropagetion(const std::vector<double> &output,int correctneuronIdx) {
+    std::vector<double> flatError = cl.Backpropagetion(output,correctneuronIdx); 
 
     size_t numMaps = flatError.size(); 
     
@@ -42,8 +42,8 @@ void CNN::Backpropagetion(const std::vector<double> &output) {
    
     std::vector<Maps> map = errorMaps;
     for(int i = this->channelsNum - 1; i >= 0; i--) {
-        std::cout << "Start backprop on layer " << i << std::endl;
+        
         map = channels[i].Backpropagetion(map);
-        std::cout << "In channel " << i << " size is " << map.size() << std::endl;
+       
     }
 }

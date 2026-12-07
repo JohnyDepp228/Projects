@@ -1,6 +1,7 @@
 #include "channelmap.h"
-#include "maps.h"
-#include <string>
+
+
+
 
 
 ChannelMap::ChannelMap()

@@ -46,6 +46,9 @@ bool Classifier::HasNanOrInf(const std::vector<double> &vec) {
 }
 
 std::vector<double> Classifier::Backpropagetion(const std::vector<double> &output,int correctneuronIdx) {
+    if(correctneuronIdx > outputLayerSize){
+        throw std::string("Set invalid correst neuron");
+    }
     std::vector<std::vector<double>> layersErrors(layers.size());
     std::vector<double> error = layers[layers.size() - 1].CalculateOutputLayerError(correctneuronIdx,output);
     layersErrors[layers.size() - 1] = error;

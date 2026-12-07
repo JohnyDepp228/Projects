@@ -1,6 +1,5 @@
 #include "maps.h"
-#include <algorithm>
-#include <iterator>
+
 
 
 Maps::Maps()
@@ -100,6 +99,7 @@ double Maps::DiractiveGeLu(double data) {
 double Maps::GMP() {
     auto maxEl = std::max_element(this->mapOfsigns.begin(),this->mapOfsigns.end());
     this->GMPIdx = std::distance(this->mapOfsigns.begin(),maxEl);
+    
     return *maxEl;
 }
 

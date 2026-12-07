@@ -12,7 +12,7 @@ public:
 
     std::vector<double> Forward(const std::vector<double> &image);
 
-    void Backpropagetion(const std::vector<double> &output);
+    void Backpropagetion(const std::vector<double> &output,int correctneuronIdx);
 
 private:
     Classifier cl;

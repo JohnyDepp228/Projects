@@ -1,6 +1,7 @@
 #include "filters.h"
 #include <algorithm>
 #include <cmath>
+#include <Windows.h>
 
 Filters::Filters()
 {
@@ -142,6 +143,7 @@ void Filters::LearnFilters(const std::vector<double> &mapOfSigns,const std::vect
     if(HasNanOrInf(filtersError)){
         throw std::string("filtersError matrix has invalid data in");
     }
+
     filter = (*this) + filtersError;
 }
 

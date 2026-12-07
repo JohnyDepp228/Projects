@@ -5,6 +5,8 @@
 #include <vector> 
 #include <string> 
 #include <cmath>
+#include <algorithm>
+#include <iterator>
 
 class Maps
 {
@@ -79,7 +81,7 @@ private:
     int stride = 2;
     const int poolHeight = 2;
     const int poolWidth = 2;
-    int GMPIdx = 0;
+    int GMPIdx = 1;
     unsigned int mapWidth = 0;
     unsigned int mapHeight = 0;
     unsigned int mapErrorWidth = 0;
