@@ -19,6 +19,10 @@ add_executable(CNN  ./main.cpp
                     ./classifierweight.cpp
                     ./classifier.cpp
                     ./cnn.cpp
+                    ./config.cpp
+                    ./image.cpp
+                    ./readandshuffle.cpp
+                    ./stb_impl.cpp
               )
 
 

@@ -51,6 +51,7 @@ std::vector<double> Classifier::Backpropagetion(const std::vector<double> &outpu
     }
     std::vector<std::vector<double>> layersErrors(layers.size());
     std::vector<double> error = layers[layers.size() - 1].CalculateOutputLayerError(correctneuronIdx,output);
+    this->outputError = error;
     layersErrors[layers.size() - 1] = error;
     for(int i = layers.size() - 1; i >= 1;i --){
         error = layers[i].CalculateHiddenLayerError(error, layers[i - 1].GetBeforeReLu());
@@ -83,4 +84,8 @@ void Classifier::SetLayerSize(int numberOfLayers) {
     for(int i = 0; i < layers.size() - 1;i++){
         layers[i].SetWeightsSize(layersSize[i], layersSize[i+1]);
     }
+}
+
+std::vector<double> Classifier::GetOutputError() const {
+    return this->outputError;
 }

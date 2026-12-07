@@ -22,10 +22,16 @@ public:
 
     void SetLayerSize(int numberOfLayers);
 
+
+    //Getters 
+
+    std::vector<double> GetOutputError() const;
+
 private:
     int numOfLayers = 4;
     std::vector<int> layersSize;
     std::vector<ClassifierLayer> layers;
+    std::vector<double> outputError;
     int inputLayerSize = 20;
     int firstLayerSize = 15;
     int secondLayerSize = 10;

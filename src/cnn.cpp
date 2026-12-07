@@ -47,3 +47,11 @@ void CNN::Backpropagetion(const std::vector<double> &output,int correctneuronIdx
        
     }
 }
+
+double CNN::GetOutputError() const {
+    double loss = 0.0;
+    for(const auto &er: cl.GetOutputError()){
+        loss -= er;
+    }
+    return loss;
+}

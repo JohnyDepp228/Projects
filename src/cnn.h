@@ -14,6 +14,7 @@ public:
 
     void Backpropagetion(const std::vector<double> &output,int correctneuronIdx);
 
+   double GetOutputError() const;
 private:
     Classifier cl;
     std::vector<Channel> channels; 
