@@ -9,7 +9,7 @@
 
 - [x] Biases init / getters / setters
 
-- [x]Learning
+- [x] Learning
 
 ### Maps of signs
 
@@ -47,7 +47,7 @@
 
 - [x] Backpropagation (FC layer gradients)
 
-- [ ] Bias Update
+- [x] Bias Update
 
 ## Loss & Training
 
