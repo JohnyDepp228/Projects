@@ -18,9 +18,11 @@ double ClassifierWeight::Rand(double leftBorder,double rightBorder) {
 }
 void ClassifierWeight::InitWeights(int currentLayerSize) {
     double bound = 4.0 / (double)currentLayerSize;
-
+    double std = std::sqrt(2.0/(double)currentLayerSize);
+    std::mt19937 gen(42);
+    std::normal_distribution<double> distribution(0.0,std);
     for(auto &n: weights){
-        n = Rand(-bound,bound);
+        n = distribution(gen);
     }
 }
 void ClassifierWeight::UpdateWights(const std::vector<double> &errors,const std::vector<double> &input) {

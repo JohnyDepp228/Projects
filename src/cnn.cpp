@@ -48,10 +48,12 @@ void CNN::Backpropagetion(const std::vector<double> &output,int correctneuronIdx
     }
 }
 
-double CNN::GetOutputError() const {
+double CNN::GetOutputError(const std::vector<double> &output,int correctneuronIdx) const {
     double loss = 0.0;
-    for(const auto &er: cl.GetOutputError()){
-        loss -= er;
+    
+    for(size_t i = 0; i < output.size(); ++i) {
+        double target = (i == correctneuronIdx) ? 1.0 : 0.0;
+        loss -= target * std::log(output[i] + 1e-15); 
     }
     return loss;
 }
