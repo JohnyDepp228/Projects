@@ -19,7 +19,7 @@ Image::~Image()
 
 std::vector<double> Image::LoadImage(std::string imagePath, int color,int &imgHeightLoaded,int &imgWidthLoaded) {
 		int channels = 0;
-		unsigned char* res = stbi_load(imagePath.c_str(), &imgHeightLoaded, &imgWidthLoaded, &channels, 3);
+		unsigned char* res = stbi_load(imagePath.c_str(), &imgWidthLoaded, &imgHeightLoaded, &channels, 3);
 
         std::vector<double> img(imgHeightLoaded* imgWidthLoaded);
 		if (res == NULL) {

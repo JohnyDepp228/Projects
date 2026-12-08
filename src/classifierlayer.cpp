@@ -1,4 +1,5 @@
 #include "classifierlayer.h"
+#include <algorithm>
 #include <string>
 
 ClassifierLayer::ClassifierLayer()
@@ -66,11 +67,14 @@ void ClassifierLayer::ApplyReLu(std::vector<double> &output) {
 
 void ClassifierLayer::ApplySoftmax(std::vector<double> &output) {
     double sum = 0.0;
-    for(const auto &n: output){
-        sum += std::exp(n);
+    double maxVal = *std::max_element(output.begin(), output.end());
+
+    for( auto &n: output){
+        n = std::exp(n - maxVal);
+        sum += n;
     }
-    for(int i =0;i < output.size();i ++ ){
-        output[i] = std::exp(output[i]) / sum;
+    for( auto &n: output){
+        n /= sum;
     }
 }
 

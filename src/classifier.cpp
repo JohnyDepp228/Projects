@@ -24,13 +24,13 @@ std::vector<double> Classifier::Forward(const std::vector<double> &input) {
     // Input layer
     std::vector<double> tempRes = layers[0].Forward(input);
     if(HasNanOrInf(tempRes)){
-        throw std::string("NaN/Inf in layer 0 before ReLU");
+        throw std::string("(Forward)NaN/Inf in layer 0 before ReLU(Classifier)");
     }
     layers[0].ApplyReLu(tempRes);
     for(int i = 1; i < layers.size() - 1; i++){
             tempRes = layers[i].Forward(tempRes);
         if(HasNanOrInf(tempRes)){
-            throw std::string("NaN/Inf in layer\t" + std::to_string(i) +"\tbefore ReLU");
+            throw std::string("(Forward)NaN/Inf in layer\t" + std::to_string(i) +"\tbefore ReLU(Classifier)");
         }
             layers[i].ApplyReLu(tempRes);
     }
@@ -56,13 +56,13 @@ std::vector<double> Classifier::Backpropagetion(const std::vector<double> &outpu
     for(int i = layers.size() - 1; i >= 1;i --){
         error = layers[i].CalculateHiddenLayerError(error, layers[i - 1].GetBeforeReLu());
         if(HasNanOrInf(error)){
-            throw std::string("Errors has inf/Nan on layer " + std::to_string(i));
+            throw std::string("(Backprop)Errors has inf/Nan on layer(Classifier)" + std::to_string(i));
         }
         layersErrors[i - 1] = error;
     }
     error =  layers[0].CalculateInputLayerError(error);
     if(HasNanOrInf(error)){
-        throw std::string("Errors has inf/Nan on layer 0");
+        throw std::string("(Backprop)Errors has inf/Nan on layer 0(Classifier)");
     }
 
 
