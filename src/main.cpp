@@ -49,34 +49,23 @@ int main() {
             std::vector<double> output = cn.Forward(image);
             cn.Backpropagetion(output,train[i].targetAnswer);
             answersTarget[train[i].targetAnswer]++;
-            //std::cout << "Answer Target:\t" <<  train[i].targetAnswer << std::endl;
             auto res = std::max_element(output.begin(), output.end());
             answer = std::distance(output.begin(), res);
             answersCNN[answer]++;
-            std::cout << "Answer target:\t" << train[i].targetAnswer  << std::endl;
-            for(const auto &n: output){
-                std::cout << n << " ";
-            }
-            std::cout << std::endl;
             if(answer == train[i].targetAnswer){
                 correctTrainAnswer++;
             }
             epochError += cn.GetOutputError(output,train[i].targetAnswer);
             }
             std::cout << "Epoch: " << epoch << "\tLoss:\t" << epochError / train.size() << std::endl;
+            std::cout << "Procent of correct answers in Epoch: " << ((double)correctTrainAnswer / (double)train.size()) * 100 << "%" << std::endl;
             epoch++;
                 if( (epochError / train.size()) < 0.2){
                     break;
                 }
         epochError = 0;
+        correctTrainAnswer = 0;
     }
-     std::cout << "Procent of correct answers while learn: " << ((double)correctTrainAnswer / (double)train.size()) / 30.0 * 100 << "%" << std::endl;
-    std::cout << "Amount of images: " << std::endl;
-    std::cout << "0\t" << answersTarget[0] << std::endl;
-    std::cout << "1\t" << answersTarget[1] << std::endl;
-    std::cout << "Amount of CNN: " << std::endl;
-    std::cout << "0\t" << answersCNN[0] << std::endl;
-    std::cout << "1\t" << answersCNN[1] << std::endl;
     int correctAnswer = 0;
     int answerCNN;
         for(int i = 0; i < test.size();i++){
@@ -84,8 +73,6 @@ int main() {
             std::vector<double> output = cn.Forward(image);
             auto res = std::max_element(output.begin(), output.end());
             answerCNN = std::distance(output.begin(), res);
-           // std::cout << "Answer CNN:\t" <<  answerCNN << std::endl;
-            //std::cout << "Answer Target:\t" <<  test[i].targetAnswer << std::endl;
             if(answerCNN == test[i].targetAnswer){
                 correctAnswer++;
             }

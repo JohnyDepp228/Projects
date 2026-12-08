@@ -138,14 +138,15 @@ void Maps::FindMapForLearning(const std::vector<double> &mapOfErrors) {
 }
 
 void Maps::FindMapForLearningGMP(double error) {
-    std::vector<double> reversedAfterGMP(this->mapBeforeActivateFunction.size(),0.0);
+    std::vector<double> reversedAfterGMP(this->mapOfsigns.size(),0.0);
     if (this->GMPIdx < reversedAfterGMP.size()) {
         reversedAfterGMP[this->GMPIdx] = error;
     }
-    
+    std::vector<double> revrsedAfterPool = ReversePooling(reversedAfterGMP);
+
     ApplyDiractivateFunction(); 
     
-    this->mapOfErrors = (*this) * reversedAfterGMP;
+    this->mapOfErrors = (*this) * revrsedAfterPool;
     
     this->mapErrorHeight = this->mapErrorWidth = std::sqrt(this->mapOfErrors.size());
 }
