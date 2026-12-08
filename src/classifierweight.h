@@ -23,7 +23,7 @@ public:
 
     //Setters 
 
-    void SetNeuronWeightsNumber(int number);
+    void SetNeuronWeightsNumber(int number,int nextLayersize);
 
     void SetLR(double LR);
 

@@ -54,8 +54,8 @@ public:
 
 private:
     std::vector<double> filter;
-    double bias = 0.01;
-    double LR = 0.001;
+    double bias = 0.1;
+    double LR = 0.01;
     int stride = 1;
     int padding;
     unsigned int height = 1;

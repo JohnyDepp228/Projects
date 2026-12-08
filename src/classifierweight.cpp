@@ -33,17 +33,22 @@ void ClassifierWeight::UpdateWights(const std::vector<double> &errors,const std:
         for(int i =0;i < errors.size();i++){
             int idx = j * errors.size() + i;
             weights[idx] += ((LR * errors[i]) * input[j]); 
-            bias[idx] += LR * errors[i];
         }
     }
+    if(errors.size() != bias.size()){
+        throw std::string("bias and errors size invalid");
+    }
+    for(int i =0;i < errors.size();i++){
+            bias[i] += LR * errors[i];
+        }
     
 }
 void ClassifierWeight::UpdateBias(const std::vector<double> &errors) {
     
 }
-void ClassifierWeight::SetNeuronWeightsNumber(int number) {
+void ClassifierWeight::SetNeuronWeightsNumber(int number,int nextLayersize) {
     this->weights.resize(number,0.1);
-    this->bias.resize(number,0.2);
+    this->bias.resize(nextLayersize,1.0);
 }
 
 void ClassifierWeight::SetLR(double LR) {

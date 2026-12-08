@@ -16,7 +16,7 @@ void ClassifierLayer::SetWeightsSize( int currentLayerSize,int nextLayerSize) {
     this->errors.resize(currentLayerSize);
     this->currentLayerSize = currentLayerSize;
     this->nextLayerSize = nextLayerSize;
-    weights.SetNeuronWeightsNumber(currentLayerSize * nextLayerSize);
+    weights.SetNeuronWeightsNumber(currentLayerSize * nextLayerSize,nextLayerSize);
     weights.InitWeights(currentLayerSize);
 }
 
@@ -38,9 +38,13 @@ std::vector<double> ClassifierLayer::Forward(const std::vector<double> &inputs) 
     
     for(int i = 0; i < this->currentLayerSize; i ++){
         for(int j = 0; j < this->nextLayerSize; j ++ ){
-            output[j] += inputs[i] * weights.GetWeight(Idx(i,j)) + weights.GetBias(Idx(i,j));
+            output[j] += inputs[i] * weights.GetWeight(Idx(i,j));
         }
     }
+   
+        for(int j = 0; j < this->nextLayerSize; j ++ ){
+            output[j] +=  weights.GetBias(j);
+        }
     this->beforeReLu = output;
     return output;
 }
