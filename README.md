@@ -55,9 +55,9 @@
 
 - [x] Optimizer (SGD / Adam)
 
-- [ ] Train Loop (Эпохи)
+- [x] Train Loop (Эпохи)
 
-- [ ] Start work with small dataset 3 classes and 50 images for each class
+- [x] Start work with small dataset 3 classes and 50 images for each class
 
 ## Tests
 
@@ -151,3 +151,19 @@ Idx = currentLayerNeuronIdx * nextLayerSize + nextLayerNeuronIdx
 нейрон под индексом 01(если смотреть через матрицу) и под 1(если смотреть через вектор) то 
 
 0 * 2 + 1 = 1 что эквивалентно 01
+
+
+## Learning tests
+
+dataset-> 2 classes 
+time: 316 sec 
+accuracy: 90% 
+image 32 x 32
+30 epoch 
+
+dataset -> 3 classes 
+time: 423 sec
+accuracy: 92% 
+image 32 x 32 
+34 epoch 
+
