@@ -28,9 +28,9 @@ int main() {
     CNN cn;
     ReadAndShuffle rs;
     Image im;
-    std::string datasetPathTrain = "C:/Users/LordMegatron/Desktop/Projects/dataset/fish-vista_split/trainSmall1";
+    std::string datasetPathTrain = "C:/Users/LordMegatron/Desktop/Projects/dataset/fish-vista_split/trainSmall";
     //std::string datasetPathTrain = "C:/Users/Boss/Desktop/Projects/dataset/fish-vista_split/trainSmall";
-    std::string datasetPathTest = "C:/Users/LordMegatron/Desktop/Projects/dataset/fish-vista_split/testSmall1";
+    std::string datasetPathTest = "C:/Users/LordMegatron/Desktop/Projects/dataset/fish-vista_split/testSmall";
     std::vector<DatasetItem> train;
     std::vector<DatasetItem> test;
     rs.ReadAndShuffleTrain(train, datasetPathTrain);
@@ -38,20 +38,18 @@ int main() {
     std::vector<double> image;
     int epoch = 0;
     std::cout << "Training on " << train.size() << std::endl;
-    int answersTarget[2] = {0,0};
-    int answersCNN[2] = {0,0};;
     double epochError = 0;
     int correctTrainAnswer = 0;
     int answer;
-    while(epoch < 30){
+    while(epoch < 60){
         for(int i = 0; i < train.size();i++){
             image = im.SetImage(train[i].path);
             std::vector<double> output = cn.Forward(image);
             cn.Backpropagetion(output,train[i].targetAnswer);
-            answersTarget[train[i].targetAnswer]++;
+          
             auto res = std::max_element(output.begin(), output.end());
             answer = std::distance(output.begin(), res);
-            answersCNN[answer]++;
+      
             if(answer == train[i].targetAnswer){
                 correctTrainAnswer++;
             }

@@ -94,17 +94,17 @@ void Image::BilinearInterpolation(std::vector<double> &matrix,int imgHeightLoade
 				double scaleX = (x + 0.5) * decrСoefX - 0.5;
 				double scaleY = (y + 0.5) * decrСoefY - 0.5;
 
-				int x1 = std::max(0, std::min((int)scaleX, this->imgHeightLoaded - 1));
-				int x2 = std::max(0, std::min((int)scaleX + 1, this->imgHeightLoaded - 1));
+				int x1 = std::max(0, std::min((int)scaleX, imgHeightLoaded - 1));
+				int x2 = std::max(0, std::min((int)scaleX + 1, imgHeightLoaded - 1));
 
-				int y1 = std::max(0, std::min((int)scaleY, this->imgWidthLoaded - 1));
-				int y2 = std::max(0, std::min((int)scaleY + 1, this->imgWidthLoaded - 1));
+				int y1 = std::max(0, std::min((int)scaleY, imgWidthLoaded - 1));
+				int y2 = std::max(0, std::min((int)scaleY + 1, imgWidthLoaded - 1));
 
 
-				double q11 = matrix[x1 * this->imgWidthLoaded + y1];
-				double q21 = matrix[x1 * this->imgWidthLoaded + y2];
-				double q12 = matrix[x2 * this->imgWidthLoaded + y1];
-				double q22 = matrix[x2 * this->imgWidthLoaded + y2];
+				double q11 = matrix[x1 * imgWidthLoaded + y1];
+				double q21 = matrix[x1 * imgWidthLoaded + y2];
+				double q12 = matrix[x2 * imgWidthLoaded + y1];
+				double q22 = matrix[x2 * imgWidthLoaded + y2];
 
 				double xWeight = scaleX - (int)scaleX;
 				double yWeight = scaleY - (int)scaleY;

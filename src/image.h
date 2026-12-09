@@ -32,8 +32,8 @@ private:
 std::vector<double> R;
 std::vector<double> G;
 std::vector<double> B;
-const int imgHeight = 16;
-const int imgWidth = 16;
+const int imgHeight = 32;
+const int imgWidth = 32;
 std::string path;
 
 

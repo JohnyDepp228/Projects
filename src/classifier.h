@@ -36,7 +36,7 @@ private:
     int firstLayerSize = 15;
     int secondLayerSize = 10;
     int thridLayerSize = 5;
-    int outputLayerSize = 2;
+    int outputLayerSize = 3;
 };
 
 #endif
