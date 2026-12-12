@@ -4,6 +4,7 @@
 #pragma once
 #include "filters.h"
 #include "maps.h"
+#include "config.h"
 #include <cmath>
 
 
@@ -18,6 +19,9 @@ public:
     std::vector<Maps> Baсkpropagetion(const std::vector<double>&);
     double GetGMP();
 
+    void SaveChannelSettings(std::string path,int mapIdx);
+
+    void ReadChannelSettings(std::string path);
     //Getters
 
     int GetFiltersNum() const ;
@@ -26,6 +30,7 @@ private:
     std::vector<Filters> filters;
     Maps map;
     std::vector<Maps> imagesInputBeforeActivateFunction;
+    std::string type;
 };
 
 #endif

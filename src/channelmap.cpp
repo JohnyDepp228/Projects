@@ -1,4 +1,5 @@
 #include "channelmap.h"
+#include "config.h"
 
 
 
@@ -72,6 +73,21 @@ std::vector<double> ChannelMap::Forward(const std::vector<Maps> &images) {
 
 double ChannelMap::GetGMP(){
     return this->map.GMP();
+}
+
+void ChannelMap::SaveChannelSettings(std::string path,int mapIdx) {
+    Config conf;
+    conf.SetPath(path);
+    this->type = "ChannelFiltersSize" + std::to_string(mapIdx);
+    conf.SaveData(this->type, filters.size());
+}
+
+void ChannelMap::ReadChannelSettings(std::string path) {
+    Config conf;
+    conf.SetPath(path);
+    int size = 1;
+    conf.ReadData(this->type, size);
+    InitializeChannelParametrs(size);
 }
 
 std::vector<Maps> ChannelMap::Baсkpropagetion(const std::vector<double>&errorMaps) {
